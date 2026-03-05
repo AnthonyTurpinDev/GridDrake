@@ -1,0 +1,82 @@
+ Objectif
+La partie se joue sur un plateau de jeu de 9x9 cases.
+
+En début de partie chaque joueur commence sur un bord du plateau de jeu. L'objectif est d'atteindre le bord opposé du plateau avant les autres joueurs.
+  Règles
+Les joueurs jouent chacun leur tour :
+
+    Le premier joueur (id = 0) commence toujours sur une case quelconque du bord gauche et doit atteindre le bord droit
+    Le deuxième joueur (id = 1) commence toujours sur le bord droit et doit atteindre le bord gauche
+
+
+À chaque tour de jeu, un joueur peut effectuer une des deux actions suivantes :
+
+    Soit avancer d'une case dans la direction de son choix ( LEFT, RIGHT, UP, DOWN)
+    Soit placer un mur
+
+Placement d'un mur :
+
+    Le joueur indique le coin haut gauche de la case sur laquelle il veut placer un mur ainsi que sa direction (horizontale ou verticale).
+    Un mur fait deux cases de longueur.
+    Les murs ne peuvent pas se chevaucher. Si le joueur place un mur sur un autre mur, il perd. Il est toutefois possible de placer un mur vertical entre deux murs horizontaux (--|--).
+    La pose d'un mur ne doit pas bloquer complètement le chemin d'accès d'un adversaire au bord qu'il doit atteindre. La pose d'un mur ne sert qu'à ralentir l'adversaire.
+    Le nombre de murs à poser est limité : 10 par joueur pour une partie à 2 joueurs.
+
+
+Un joueur perd prématurèment si :
+
+    Il place un mur à un endroit interdit : chevauchement ou en dehors de la carte ou ne laissant pas un chemin possible pour un des adversaires.
+    Il se déplace à travers un mur ou en dehors du plateau.
+
+Les joueurs n'ayant pas atteint leur objectif à l'issu du nombre maximum de tours (100) seront ex-aequo à la dernière place.
+ 
+Conditions de victoire
+Le joueur gagne quand il atteint le bord opposé
+
+  Exemple
+Phase d'initialisation
+Le joueur 1 (id = 0) commence sur la case (0,1). Il doit atteindre une case à la coordonnée x = 8.
+Tour 1 : RIGHT
+Le joueur avance vers l'autre coté du plateau.
+Tour 2 : 1 1 V
+Le joueur pose un mur rendant impossible aux joueurs de se déplacer de (1,1) à (0,1) & de (1,2) à (0,2)
+ 
+ 
+ 
+ 
+  Entrées du jeu
+Votre programme doit d'abord lire les données d'initialisation depuis l'entrée standard, puis, dans une boucle infinie, lire les données contextuelles de la partie (position des joueurs et des murs) et écrire sur la sortie standard les actions pour votre joueur.
+Entrée d'initialisation
+
+Ligne 1 : w: la largeur du plateau (=9)
+
+Ligne 2 : h: la hauteur du plateau (=9)
+
+Ligne 3 : playerCount: le nombre de joueurs : 2
+
+Ligne 4 : myId: l'identifiant de votre joueur (premier joueur = 0, deuxième joueur = 1, etc.)
+Entrée pour un tour de jeu
+
+playerCount premières lignes : pour chaque joueur, 3 entiers x y wallsLeft : (x,y) représente les coordonnées du joueur sur la grille. (0,0) étant la coordonnée en haut à gauche. wallsLeft représente le nombre de murs restant à poser par le joueur. La ligne vaut -1 -1 -1 si le joueur ne joue plus.
+
+Ligne suivante : un entier wallCount indiquant le nombre de murs actuellement posés sur le plateau.
+
+wallCount lignes suivantes : pour chaque mur, les coordonnées (wallX, wallY) du point de départ haut gauche du mur suivi de wallOrientation, un caractère qui indique la direction du mur : H pour un mur horizontal et V pour un mur vertical.
+Sortie pour un tour de jeu
+Une unique ligne (terminée par un retour chariot) indiquant l'action à effectuer :
+
+    Soit un déplacement : LEFT RIGHT UP ou DOWN.
+    Soit la pose d'un mur : putX putY putOrientation. Par exemple 3 2 V pour poser un mur qui part du bord haut gauche de la case de coordonnées (3,2) qui se prolonge vers le bas jusqu'au bord bas gauche de la case (3,3).
+
+
+De manière optionnelle vous pouvez ajouter en fin de ligne un message qui sera affiché au dessus de votre démon (20 caractères max).
+Contraintes
+w, h = 9
+2 ≤ playerCount ≤ 3
+0 ≤ myId < playerCount
+-1 ≤ x < w
+-1 ≤ y < h
+-1 ≤ wallsLeft ≤ 10
+0 ≤ wallCount ≤ 20
+0 ≤ wallX, putX< w
+0 ≤ wallY, putY< h

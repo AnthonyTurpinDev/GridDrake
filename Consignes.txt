@@ -1,0 +1,20 @@
+
+Description
+
+Il s'agira de modéliser le comportement d'un dragonnet dans le jeu The Great Escape de la plateforme CodinGame.
+
+Lien vers le jeu : www.codingame.com/multiplayer/bot-programming/great-escape
+Les différentes étapes
+
+    Étape 0 : modéliser correctement le jeu à l'aide de la POO et réussir à faire aller son dragonnet vers le côté opposé, dans une arène sans mur
+    Étape 1 : contre un dragonnet adverse qui ne fait que poser un mur vertical en laissant 1 passage, réussir à rejoindre le côté oppsé
+    Étape 2 : même chose que l'étape 1 mais cette fois il y a un double mur
+    Étape 3 : un véritable labyrinthe est créé ; il faut réussir à le passer
+
+Chaque étape sera testée et validée lors des séances de TD. Lors de l'oral, chaque étudiant•e présente en 2-3' la partie spécifique sur laquelle il ou elle a travaillé. Chacun•e aura été interrogé pendant les TD sur cette partie.
+Dates importantes :
+
+    déposer le notebook compte-rendu : mercredi 22 avril 23h (aucun retard ne sera accepté)
+    présentations des projets par les groupes (10' par groupe) : mercredi 29 avril
+    contrôle continu type QCM sur les exposés : mardi 5 mai
+
