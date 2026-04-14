@@ -155,8 +155,9 @@ def ajouter_mur(self, x, y, orientation):
 
 ### Analogie simple :
 Imagine que tu es dans un labyrinthe :
-- **`est_mur()`** : Tes yeux qui voient les murs
-- **`peut_se_deplacer()`** : Ton cerveau qui demande "puis-je passer ?"
+- **`est_mur()`** : Tes yeux qui voient les murs Le detecteur de mur 
+- **`peut_se_deplacer()`** : Ton cerveau qui demande "puis-je passer ? il va prendre la decision grace au   detecteur de mur"
+
 - **`calculer_meilleure_action()`** : Ta stratégie pour trouver la sortie
 - **`ajouter_mur()`** : Ton cerveau qui mémorise les nouveaux murs
 
